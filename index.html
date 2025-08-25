@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour toi mon amour ❤️</title>
+<style>
+    /* --- RESET --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #ffdee9, #b5fffc);
+        color: #333;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        padding: 10px;
+    }
+
+    /* --- TITRE PRINCIPAL --- */
+    h1 {
+        font-size: 8vw; /* Responsive */
+        color: #e63946;
+        margin-bottom: 10px;
+    }
+
+    /* Ajout du cœur rouge à côté du titre */
+    h1::after {
+        content: " ❤️";
+        color: red;
+    }
+
+    /* --- SOUS-TITRE --- */
+    p.subtitle {
+        font-size: 5vw;
+        color: #ff9800;
+        font-weight: bold;
+    }
+
+    /* Ajout du soleil ☀ à côté du texte */
+    p.subtitle::after {
+        content: " ☀️";
+    }
+
+    /* --- FORMULAIRE --- */
+    form {
+        margin-top: 20px;
+    }
+    input {
+        padding: 10px;
+        margin: 5px;
+        font-size: 16px;
+        border: 2px solid #ff6392;
+        border-radius: 8px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #ff6392;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #ff3366;
+    }
+
+    /* Message après soumission */
+    #loveMessage {
+        margin-top: 15px;
+        font-size: 5vw;
+        font-weight: bold;
+        color: #e91e63;
+    }
+
+    /* --- COEURS ANIMÉS --- */
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 24px;
+        animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10vh) scale(1); opacity: 1; }
+        100% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+    }
+
+    /* --- RESPONSIVE DESKTOP --- */
+    @media (min-width: 768px) {
+        h1 { font-size: 4vw; }
+        p.subtitle { font-size: 2vw; }
+        #loveMessage { font-size: 2vw; }
+    }
+</style>
+</head>
+<body>
+
+    <h1>Bonjour mon amour</h1>
+    <p class="subtitle">Tu illumines ma journée</p>
+
+    <!-- FORMULAIRE -->
+    <form id="loveForm">
+        <input type="text" id="prenom" placeholder="Prénom" required>
+        <input type="text" id="nom" placeholder="Nom" required>
+        <button type="submit">Envoyer</button>
+    </form>
+
+    <!-- Message personnalisé -->
+    <div id="loveMessage"></div>
+
+    <script>
+        // --- GÉNÉRER DES COEURS QUI TOMBENT ---
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.textContent = "❤️💖💖💖❤️😘";
+            heart.style.left = Math.random() * 100 + "vw"; // position aléatoire
+            heart.style.fontSize = Math.random() * 20 + 20 + "px"; // taille aléatoire
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s"; // vitesse
+            document.body.appendChild(heart);
+
+            // Supprimer après animation
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 500); // toutes les 0,5 sec
+
+        // --- GÉRER LE FORMULAIRE ---
+        const form = document.getElementById('loveForm');
+        const loveMessage = document.getElementById('loveMessage');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const prenom = document.getElementById('prenom').value;
+            const nom = document.getElementById('nom').value;
+
+            loveMessage.textContent = `Je t'aime bb ${prenom} ${nom}`;
+
+            // Vider les champs
+            document.getElementById('prenom').value = '';
+            document.getElementById('nom').value = '';
+        });
+    </script>
+
+</body>
+</html>
